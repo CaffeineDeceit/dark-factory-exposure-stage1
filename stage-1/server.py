@@ -81,11 +81,17 @@ class H(BaseHTTPRequestHandler):
    if not d:return err(self,'not_found','unknown deployment',404)
    d['packages']=b['packages']; d['last_scan_day']=b['day']; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'deployment':d})
   if path=='/plans' and role[0]=='ops':
-   p={'day':b['day'],'slots':b['slots'],'upgrades':[]}; st['plans']=st.get('plans',[])+[p]; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(201,{'plan':p})
+   ups=[]
+   for d in st.get('deployments',[]):
+    if b['day']%7 not in d['windows']: continue
+    for cur in d.get('packages',[]):
+     cand=[r for r in st.get('releases',[]) if r['package']==cur['package'] and cmp(r['version'],cur['version'])]
+     if cand: ups.append({'deployment_id':d['deployment_id'],'package':cur['package'],'version':sorted(cand,key=lambda x:tuple(map(int,x['version'].split('.'))))[0]['version']})
+   p={'day':b['day'],'slots':b['slots'],'upgrades':ups[:b['slots']]}; st['plans']=st.get('plans',[])+[p]; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(201,{'plan':p})
   if path=='/tokens' and role[0]=='ops':
    team=next((x for x in st.get('teams',[]) if x['team_id']==b.get('team_id')),None)
    if not team:return err(self,'not_found','unknown team',404)
-   st['tokens'][b['token']]=('team',team['team_id']); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'team_id':team['team_id'],'day':b['day']}})
+   new=b.get('token'); st['tokens'][new]=('team',team['team_id']); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'team_id':team['team_id'],'day':b['day']}})
   if '/changes' in path and role[0]=='ops':
    did=path.split('/')[2]; d=next((x for x in st['deployments'] if x['deployment_id']==did),None)
    if not d:return err(self,'not_found','unknown deployment',404)
