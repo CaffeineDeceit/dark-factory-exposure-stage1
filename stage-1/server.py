@@ -42,7 +42,7 @@ class H(BaseHTTPRequestHandler):
   if self.path.startswith('/exposures'):
    a=self.auth();
    if not a:return err(self,'unauthenticated','authentication required',401)
-   return self.send(200,{'exposures':self.exposures(),'has_more':False})
+   return self.send(200,{'exposures':[{k:v for k,v in x.items() if k!='weight'} for x in self.exposures()],'has_more':False})
   return err(self,'not_found','unknown path',404)
  def exposures(self):
   st=get('state',{}); out=[]
@@ -90,8 +90,11 @@ class H(BaseHTTPRequestHandler):
    p={'day':b['day'],'slots':b['slots'],'upgrades':ups[:b['slots']]}; st['plans']=st.get('plans',[])+[p]; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(201,{'plan':p})
   if path=='/tokens' and role[0]=='ops':
    team=next((x for x in st.get('teams',[]) if x['team_id']==b.get('team_id')),None)
+   new=b.get('token')
+   if not team and b.get('role') in ('feed','scanner'):
+    st['tokens'][new]=(b['role'],None); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'role':b['role'],'day':b['day']}})
    if not team:return err(self,'not_found','unknown team',404)
-   new=b.get('token'); st['tokens'][new]=('team',team['team_id']); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'team_id':team['team_id'],'day':b['day']}})
+   st['tokens'][new]=('team',team['team_id']); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'team_id':team['team_id'],'day':b['day']}})
   if '/changes' in path and role[0]=='ops':
    did=path.split('/')[2]; d=next((x for x in st['deployments'] if x['deployment_id']==did),None)
    if not d:return err(self,'not_found','unknown deployment',404)
