@@ -58,7 +58,10 @@ class H(BaseHTTPRequestHandler):
   try: b=self.body(); path=self.path; st=get('state',{})
   except: return err(self,'validation_failed','invalid body')
   if path=='/_test/reset':
-   try: put('state',{'teams':b['teams'],'deployments':[dict(x,packages=[],last_scan_day=None) for x in b['deployments']],'tokens':{b['feed_token']:('feed',None),b['scanner_token']:('scanner',None),b['ops_token']:('ops',None)},'day':0,'releases':[],'advisories':[],'plans':[]}); return self.send(204)
+   try:
+    toks={b['feed_token']:('feed',None),b['scanner_token']:('scanner',None),b['ops_token']:('ops',None)}
+    for t in b['teams']: toks[t['token']]=('team',t['team_id'])
+    put('state',{'teams':b['teams'],'deployments':[dict(x,packages=[],last_scan_day=None) for x in b['deployments']],'tokens':toks,'day':0,'releases':[],'advisories':[],'plans':[]}); return self.send(204)
    except:return err(self,'validation_failed','invalid reset')
   if path=='/_test/import': put('state',b); return self.send(204)
   role=self.auth();
@@ -69,10 +72,26 @@ class H(BaseHTTPRequestHandler):
    st['releases']=st.get('releases',[])+[b]; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(201,{'release':b})
   if path=='/advisories' and role[0]=='feed':
    a=dict(b,published_day=b.pop('day'),exploited_day=None); st['advisories']=st.get('advisories',[])+[a]; st['day']=max(st.get('day',0),a['published_day']); put('state',st); return self.send(201,{'advisory':a})
+  if path.startswith('/advisories/') and path.endswith('/exploited') and role[0]=='feed':
+   aid=path.split('/')[2]; a=next((x for x in st.get('advisories',[]) if x['advisory_id']==aid),None)
+   if not a:return err(self,'not_found','unknown advisory',404)
+   a['exploited_day']=b['day']; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'advisory':a})
   if '/scans' in path and role[0]=='scanner':
    did=path.split('/')[2]; d=next((x for x in st['deployments'] if x['deployment_id']==did),None)
    if not d:return err(self,'not_found','unknown deployment',404)
    d['packages']=b['packages']; d['last_scan_day']=b['day']; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'deployment':d})
+  if path=='/plans' and role[0]=='ops':
+   p={'day':b['day'],'slots':b['slots'],'upgrades':[]}; st['plans']=st.get('plans',[])+[p]; st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(201,{'plan':p})
+  if path=='/tokens' and role[0]=='ops':
+   team=next((x for x in st.get('teams',[]) if x['team_id']==b.get('team_id')),None)
+   if not team:return err(self,'not_found','unknown team',404)
+   st['tokens'][b['token']]=('team',team['team_id']); st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'token':{'team_id':team['team_id'],'day':b['day']}})
+  if '/changes' in path and role[0]=='ops':
+   did=path.split('/')[2]; d=next((x for x in st['deployments'] if x['deployment_id']==did),None)
+   if not d:return err(self,'not_found','unknown deployment',404)
+   if 'criticality' in b:d['criticality']=b['criticality']
+   if 'windows' in b:d['windows']=b['windows']
+   st['day']=max(st.get('day',0),b['day']); put('state',st); return self.send(200,{'deployment':d})
   return err(self,'forbidden','not allowed',403)
  def log_message(self,*a):pass
 ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','8080'))),H).serve_forever()
