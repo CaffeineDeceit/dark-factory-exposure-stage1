@@ -52,7 +52,7 @@ class H(BaseHTTPRequestHandler):
      if a['package']!=p['package'] or not any((r['introduced'] is None or not cmp(r['introduced'],p['version'])) and (r['fixed'] is None or cmp(r['fixed'],p['version'])) for r in a['ranges']):continue
      fix={'severity':a['severity']}; add=7 if a['severity']>=90 else 30 if a['severity']>=70 else 90 if a['severity']>=40 else 180
      opened=max(d.get('last_scan_day') or 0,a['published_day']); fb=opened+add; day=st.get('day',0)
-     out.append({'deployment_id':d['deployment_id'],'advisory_id':a['advisory_id'],'package':p['package'],'version':p['version'],'opened_day':opened,'fix_by':fb,'exploited':a.get('exploited_day') is not None,'overdue':day>fb,'weight':d['criticality']*a['severity']*(10 if a.get('exploited_day') is not None and a['exploited_day']<=day else 1)*(5 if day>fb else 1)})
+     out.append({'deployment_id':d['deployment_id'],'advisory_id':a['advisory_id'],'package':p['package'],'version':p['version'],'opened_day':opened,'fix_by':fb,'exploited':a.get('exploited_day') is not None and a['exploited_day']<=day,'overdue':day>fb,'weight':d['criticality']*a['severity']*(10 if a.get('exploited_day') is not None and a['exploited_day']<=day else 1)*(5 if day>fb else 1)})
   return out
  def do_POST(self):
   try: b=self.body(); path=self.path; st=get('state',{})
