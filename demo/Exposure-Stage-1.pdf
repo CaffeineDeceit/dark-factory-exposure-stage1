@@ -108,19 +108,6 @@ endobj
 endobj
 12 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 647
->>
-stream
-Gatn!?#S1G(kqGU/']G7,E"dLGaD^*_?=>H%2)olM:73fEJ^5$r]RI6:)))!0hmeq[Ro?=4ND&il!hPC\HQjX>g4*&7o=o\8>>m0]GO(WatoG.@Mqu&2'U>/<2JfEUNUlb`A(m9UGJi%7T%%+,n5]1VPIV,L*qc8r9rV:5<J"h&i.a/D"26qT$?i\O81W)jL5;3"\cu.pR$pf`SLIXCD>Z&>_Mi#03u<n@K6],"@,L4!&E1F$K]EpCPSI(c;`.3.9G-/a\Dj9ekq"<=d5MOV;PKsd+RVp9*"/Jda5*^#`FtF`aTjV4=N\UPG'^R*^Hh4^q43h1<uZ%X`'N=mG3o4f8^+b<ebd1B0/m^BtK8>ZkiAOFDbZlO'YF<4pXsW:C)hcG<7!oU4;WSk=l35D#94cNGY<RbgaHh3'"Z01qkcABD2mIpjK?hod0$Q&&5U#eO/A5f,+`eBrLS09hS\sY!YLKMsdG6R5jC`9"Qn+D+,E'r3JiFUM0/Of_laff3o%7[PC)*N,qrCS_hXmI7[UI?F!PGp3mh=mFnp"_G.Ai2!o<C$Ea!R)XVici=G1h<K_0m'G%8(+q^_Eiuoj9S!7Xp61Zb%mM;GXq;_9'`c#q&s22&A,GHueN,B\.JcOe@0LieWI%rDg~>
-endstream
-endobj
-13 0 obj
-<<
->>
-endobj
-14 0 obj
-<<
 /Length 1214
 >>
 stream
@@ -161,6 +148,52 @@ BT 1 0 0 1 711 31 Tm (3 / 3) Tj T* ET
 
 endstream
 endobj
+13 0 obj
+<<
+>>
+endobj
+14 0 obj
+<<
+/Length 1208
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.062745 .172549 .215686 rg
+n 0 0 800 450 re f*
+.529412 .878431 .8 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 44 407 Tm (CAFFEINEDECEIT  /  DARK FACTORY) Tj T* ET
+1 1 1 rg
+BT /F2 32 Tf 38.4 TL ET
+BT 1 0 0 1 44 343 Tm (7 of 8 checks passed at 6289fe7) Tj T* ET
+.529412 .878431 .8 rg
+BT /F2 18 Tf 21.6 TL ET
+BT 1 0 0 1 46 275 Tm (Claimed stage 1   /   Share 0.875) Tj T* ET
+1 1 1 rg
+BT /F1 15 Tf 18 TL ET
+BT 1 0 0 1 46 250 Tm (Highest contiguous stage was 0. The report recorded no overshoot.) Tj T* ET
+.529412 .878431 .8 rg
+BT /F2 18 Tf 21.6 TL ET
+BT 1 0 0 1 46 205 Tm (Day 3 stopped the quarter simulation) Tj T* ET
+1 1 1 rg
+BT /F1 15 Tf 18 TL ET
+BT 1 0 0 1 46 180 Tm (The same three rows came back, but two advisories appeared in package order.) Tj T* ET
+.529412 .878431 .8 rg
+BT /F2 18 Tf 21.6 TL ET
+BT 1 0 0 1 46 135 Tm (Scope and cost) Tj T* ET
+1 1 1 rg
+BT /F1 15 Tf 18 TL ET
+BT 1 0 0 1 46 110 Tm (Three sessions used 24,163 output tokens. Billing was not measured.) Tj T* ET
+.784314 .858824 .882353 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 46 31 Tm (EXPOSURE   /   STAGE 1) Tj T* ET
+.784314 .858824 .882353 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 711 31 Tm (3 / 3) Tj T* ET
+ 
+
+endstream
+endobj
 xref
 0 15
 0000000000 65535 f 
@@ -176,8 +209,8 @@ xref
 0000001521 00000 n 
 0000002208 00000 n 
 0000002399 00000 n 
-0000003138 00000 n 
-0000003160 00000 n 
+0000003666 00000 n 
+0000003688 00000 n 
 trailer
 <<
 /Size 15
@@ -185,5 +218,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-4427
+4949
 %%EOF

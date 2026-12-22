@@ -4,7 +4,7 @@ Lead coordinated delivery in a BAND Desktop room. Builder implemented and commit
 
 ## Reproduce the factory
 
-Configure three distinct BAND identities named Lead, Builder and Checker. Set each owned runtime to Codex, model gpt-5.6-luna, low reasoning effort. Apply the matching file in mandates/. Point the seats at the same empty Git checkout and keep the official kickoff package separate. Use empty shared memory and a fresh room. In a separate readiness room, each seat checked Git, launched a Python container with Docker and verified the harness command in Ubuntu on WSL2.
+Configure three distinct BAND identities named Lead, Builder and Checker. Configure each runtime using the harness, model and reasoning effort in its matching mandate. Point the seats at the same empty Git checkout and keep the official kickoff package separate. Use empty shared memory and a fresh room. In a separate readiness room, each seat checked Git, launched a Python container with Docker and verified the harness command in Ubuntu on WSL2.
 
 Add all seats to the formal room. Dispatch the official stage task and specification once. The mandates require complete delegation and revision-specific handoffs. In this run Lead used BAND work assignments and messages. The checker initially had to wait for the first commit. After each implementation handoff the team used observed failures to decide whether another revision was needed.
 
